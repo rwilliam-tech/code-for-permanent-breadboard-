@@ -1,0 +1,73 @@
+ #Samuel Williams 
+# Pico Wave Code 
+
+
+    # THIS IS THE CODE THAT ALLOWS YOU TO IMPORT WAV FILES AND PLAY THEM ON YOUR DIGITAL SYNTH.
+    #IT ALSO HELPS WITH LOOPING SOUNDS
+import time
+
+# Delay startup so you can interrupt before code runs
+time.sleep(3)
+print("Running")
+
+
+#####################KEEP ABOVE AS SAFETY ################################
+import time
+import board
+import digitalio
+import audiocore
+import audiopwmio
+
+# Buttons to work. Here GPIOS Are inputted 
+buttons = []
+pins = [board.GP8, board.GP9,board.GP28, board.GP21]
+for p in pins:
+    b = digitalio.DigitalInOut(p)
+    b.direction = digitalio.Direction.INPUT
+    b.pull = digitalio.Pull.UP
+    buttons.append(b)
+
+# Audio. The speaker needs to be recognized. 
+audio = audiopwmio.PWMAudioOut(board.GP7)
+# speaker = board.GP7 
+
+# 
+# Load WAVs
+#This  is where you can drop wav files in  and if the wav file is not too cumbersome,
+# It should work . I actually changed the sound files and replaced them with the sound effects  and #moved it to the circuit.py
+#directory 
+#the sound would actually play these files.
+files = [
+    open("rubberduck_pico.wav", "rb"),
+    open("fahhh_pico.wav", "rb"),
+    open("tacobell_pico.wav", "rb"),
+    open("animewow_pico.wav", "rb"),
+]
+
+#This ensures that the WAV file plays sound
+waves = [audiocore.WaveFile(f) for f in files]
+
+# MAIN LOOP
+#Like what the above comment says it’s the main loop
+while True:
+    for i, b in enumerate(buttons):
+        # If you want it to loop without touching the buttons  just comment the line of code below. I have it commented so If i actually run the code it should loop
+        #If I do not have it commented, feel free to just ignore the previous comment above. 
+        if not b.value:               # pressed (active low)
+            print("Pad", i, "hit")
+
+            # force immediate restart
+            # I have no idea how it works  but I think it helps to restart each
+            #audio over and over
+            if audio.playing:
+                audio.stop()
+
+            files[i].seek(0)
+            audio.play(waves[i])
+            time.sleep(0.05)
+
+    #It makes the program sleep 
+    #it also ensures that the program is not too cumbersome 
+    time.sleep(0.01)
+
+
