@@ -1,0 +1,601 @@
+#Samuel Williams 
+# Pico Wave Code 
+
+
+     #THIS IS THE CODE THAT ALLOWS YOU TO IMPORT WAV FILES AND PLAY THEM ON YOUR #DIGITAL SYNTH. IT ALSO HELPS WITH LOOPING SOUNDS
+import time
+
+# Delay startup so you can interrupt before code runs
+time.sleep(3)
+print("Running")
+
+
+#####################KEEP ABOVE AS SAFETY ################################
+import time
+import board
+import digitalio
+import audiocore
+import audiopwmio
+# Buttons
+buttons = []
+pins = [board.GP10, board.GP13, board.GP15, board.GP18,board.GP21, board.GP16]
+for p in pins:
+    b = digitalio.DigitalInOut(p)
+    b.direction = digitalio.Direction.INPUT
+    b.pull = digitalio.Pull.UP
+    buttons.append(b)
+
+# Audio
+audio = audiopwmio.PWMAudioOut(board.GP16)
+
+# Load WAVs
+#This  is where you can drop wav files in  and if the wav file is not too cumbersome
+# it  should work .Had I actually changed the sound and moved it to the circuitpy
+#directory 
+#the sound would actually play these files.
+files = [
+    open("yeetsfx_pico.wav", "rb"),
+    open("rubberduck_pico.wav", "rb"),
+    open("FAHHH_pico.wav", "rb"),
+    open(tacobell_pico.wav", "rb"),
+    open("animewow_pico.wav", "rb")
+   open("googidigoogidigoo.wav", "rb")
+
+]
+
+#This ensures that the WAV file plays sound
+waves = [audiocore.WaveFile(f) for f in files]
+
+# MAIN LOOP
+#Like what the above comment says it’s the main loop
+while True:
+    for i, b in enumerate(buttons):
+        # If you want it to loop without touching the buttons  just comment the line of code below. I have it commented so If i actually run the code it should loop
+ #If I do not have it commented, feel free to just ignore the previous comment above. 
+       # if not b.value:               # pressed (active low)
+            print("Pad", i, "hit")
+
+            # force immediate restart
+            # I have no idea how it works  but I think it helps to restart each
+             #audio over and over 
+            if audio.playing:
+                audio.stop()
+
+            files[i].seek(0)
+            audio.play(waves[i])
+            time.sleep(0.05)
+  #It makes the program sleep 
+  #it also ensures that the program is not too cumbersome 
+    time.sleep(0.01)
+
+
+# As of right now, I am still unsure about whether or not this piece of code will work however
+ #what I will say is that  this code worked for the other thing and to be my own critic, I would
+#say that despite the fact that I understand this piece of code, I feel like I am just recycling code #because nothing here was built from scratch and so because of that, you can say that this 
+#code is recycled but I guess that what really matters is its functionality and not whether the 
+#code works or not. # Do not forget to paste this into thonny. 
+
+
+
+This is a new piece of code 
+#
+
+
+
+
+
+
+  
+# Pico Wave Code 
+
+
+    # THIS IS THE CODE THAT ALLOWS YOU TO IMPORT WAV FILES AND PLAY THEM ON YOUR DIGITAL SYNTH.
+    #IT ALSO HELPS WITH LOOPING SOUNDS
+import time
+
+# Delay startup so you can interrupt before code runs
+time.sleep(3)
+print("Running")
+
+
+#####################KEEP ABOVE AS SAFETY ################################
+import time
+import board
+import digitalio
+import audiocore
+import audiopwmio
+
+# Buttons
+buttons = []
+pins = [board.GP10, board.GP13, board.GP15, board.GP18,board.GP21, board.GP16]
+for p in pins:
+    b = digitalio.DigitalInOut(p)
+    b.direction = digitalio.Direction.INPUT
+    b.pull = digitalio.Pull.UP
+    buttons.append(b)
+
+# Audio
+audio = audiopwmio.PWMAudioOut(board.GP7)
+# speaker = board.GP7 
+
+# 
+# Load WAVs
+#This  is where you can drop wav files in  and if the wav file is not too cumbersome
+# it  should work .Had I actually changed the sound and moved it to the circuitpy
+#directory 
+#the sound would actually play these files.
+files = [
+    open("yeetsfx_pico.wav", "rb"),
+    open("rubberduck_pico.wav", "rb"),
+    open("FAHHH_pico.wav", "rb"),
+    open("tacobell_pico.wav", "rb"),
+    open("animewow_pico.wav", "rb"),
+    open("goatscreaming_pico.wav", "rb")
+]
+
+#This ensures that the WAV file plays sound
+waves = [audiocore.WaveFile(f) for f in files]
+
+# MAIN LOOP
+#Like what the above comment says it’s the main loop
+while True:
+    for i, b in enumerate(buttons):
+        # If you want it to loop without touching the buttons  just comment the line of code below. I have it commented so If i actually run the code it should loop
+        #If I do not have it commented, feel free to just ignore the previous comment above. 
+       if not b.value:               # pressed (active low)
+            print("Pad", i, "hit")
+
+            # force immediate restart
+            # I have no idea how it works  but I think it helps to restart each
+            #audio over and over
+            if audio.playing:
+                audio.stop()
+
+            files[i].seek(0)
+            audio.play(waves[i])
+            time.sleep(0.05)
+
+    #It makes the program sleep 
+    #it also ensures that the program is not too cumbersome 
+    time.sleep(0.01)
+
+
+    
+    
+
+#So my original plan was to actually build a soundboard using the code that I had before however that backfired because 
+#when I replaced the way I felt it would work, That did not happen and so now the plan is to go back to the drawing board 
+#and figure what went wrong from there.
+
+
+
+import time
+
+# # Delay startup so you can interrupt before code runs
+time.sleep(3)
+print("Running")
+
+
+# #####################KEEP ABOVE AS SAFETY ################################
+import time
+import board
+import digitalio
+import audiocore
+import audiopwmio
+
+ # Buttons
+buttons = []
+pins = [board.GP10, board.GP13, board.GP15, board.GP18]
+for p in pins:
+    b = digitalio.DigitalInOut(p)
+    b.direction = digitalio.Direction.INPUT
+    b.pull = digitalio.Pull.UP
+    buttons.append(b)
+
+# Audio
+audio = audiopwmio.PWMAudioOut(board.GP7)
+
+# # Load WAVs
+files = [
+    open("KICK_pico.wav", "rb"),
+    open("SNR_pico.wav", "rb"),
+    open("CYM_pico.wav", "rb"),
+    open("TOM_pico.wav", "rb")
+]
+
+waves = [audiocore.WaveFile(f) for f in files]
+ 
+# # MAIN LOOP
+while True:
+    for i, b in enumerate(buttons):
+        if not b.value:               # pressed (active low)
+            print("Pad", i, "hit")
+
+#             # force immediate restart
+            if audio.playing:
+                audio.stop()
+
+            files[i].seek(0)
+            audio.play(waves[i])
+            time.sleep(0.05)
+
+    time.sleep(0.01)
+# The code was commented to see what chatgpt will do. If it doesn't work, I will explain why below.
+
+
+ # Turns out chat gpt did not fix my problems so I will uncomment the code above
+ 
+# # Track previous button states
+# last_states = [True] * len(buttons)
+# 
+# while True:
+#     for i, b in enumerate(buttons):
+#         # detect press (HIGH -> LOW)
+#         if last_states[i] and not b.value:
+#             print("Pad", i, "hit")
+# 
+#             if audio.playing:
+#                 audio.stop()
+# 
+#             files[i].seek(0)
+#             audio.play(waves[i])
+# 
+#         # update state
+#         last_states[i] = b.value
+# 
+#     time.sleep(0.01)
+
+# This is code from chatgpt, If it works, I will use it as a framework for building my soundboard. However If
+# it doesn't work, I will have hit another dead end
+# import time
+# import board
+# import digitalio
+# import audiocore
+# import audiopwmio
+# 
+# # Delay startup so you can interrupt before code runs
+# time.sleep(3)
+# print("Running")
+# 
+# ##################### KEEP ABOVE AS SAFETY ################################
+# 
+# # Buttons
+# buttons = []
+# pins = [board.GP10, board.GP13, board.GP15, board.GP18]
+# 
+# for p in pins:
+#     b = digitalio.DigitalInOut(p)
+#     b.direction = digitalio.Direction.INPUT
+#     b.pull = digitalio.Pull.UP
+#     buttons.append(b)
+# 
+# # Track previous button states
+# last_states = [True] * len(buttons)
+# 
+# # Audio
+# audio = audiopwmio.PWMAudioOut(board.GP7)
+# 
+# # Load WAVs
+# files = [
+#     open("KICK_pico.wav", "rb"),
+#     open("SNR_pico.wav", "rb"),
+#     open("CYM_pico.wav", "rb"),
+#     open("TOM_pico.wav", "rb")
+# ]
+# 
+# waves = [audiocore.WaveFile(f) for f in files]
+# 
+# # MAIN LOOP
+# while True:
+#     for i, b in enumerate(buttons):
+#         # detect button press (HIGH → LOW)
+#         if last_states[i] and not b.value:
+#             print("Pad", i, "hit")
+# 
+#             if audio.playing:
+#                 audio.stop()
+# 
+#             files[i].seek(0)
+#             audio.play(waves[i])
+# 
+#         # update last state
+#         last_states[i] = b.value
+# 
+#     time.sleep(0.01)
+
+#  So It seems to me that I have hit another dead end. 
+
+
+
+
+After I hit another dead end, I rewrote the code a couple times with the help of AI 
+Everything seemed to fail except one which I’m not sure if it failed or if it actually worked.
+# # Samuel Williams 
+# # Pico Wave Code 
+# 
+#     # THIS IS THE CODE THAT ALLOWS YOU TO IMPORT WAV FILES AND PLAY THEM ON YOUR DIGITAL SYNTH.
+#     # IT ALSO HELPS WITH LOOPING SOUNDS
+# import time
+# import board
+# import digitalio
+# import audiocore
+# import audiopwmio
+# 
+# # Delay startup so you can interrupt before code runs
+# time.sleep(3)
+# print("Running")
+# 
+# #####################KEEP ABOVE AS SAFETY ################################
+# 
+# # Buttons
+# buttons = []
+# pins = [board.GP10, board.GP13, board.GP15, board.GP18, board.GP21, board.GP16]  
+# for p in pins:
+#     b = digitalio.DigitalInOut(p)
+#     b.direction = digitalio.Direction.INPUT
+#     b.pull = digitalio.Pull.UP
+#     buttons.append(b)
+# 
+# # Track previous button states for edge detection also GPT 
+# last_states = [True] * len(buttons)
+# 
+# # Audio
+# audio = audiopwmio.PWMAudioOut(board.GP7)
+# 
+# # Load WAVs
+# # Make sure your WAV files are Mono, 16-bit PCM, ≤ 22kHz
+# files = [
+#     open("animewow_pico.wav", "rb"),
+#     open("fahhh_pico.wav", "rb"),
+#     open("goatscreaming_pico.wav", "rb"),
+#     open("rubberduck_pico.wav", "rb"),
+#     open("tacobell_pico.wav", "rb"),
+#     open("yeetsfx_pico.wav", "rb")
+# ]
+# 
+# #This ensures that the WAV file plays sound
+# waves = [audiocore.WaveFile(f) for f in files]
+# 
+# # MAIN LOOP
+# # Like what the above comment says, it’s the main loop
+# while True:
+#     for i, b in enumerate(buttons):
+#         # detect button press (HIGH → LOW)  the added lines such as last states 1 and are GPT 
+#         if last_states[i] and not b.value:               # pressed (active low)
+#             print("Pad", i, "hit")
+# 
+#             # force immediate restart
+#             if audio.playing:
+#                 audio.stop()
+# 
+#             files[i].seek(0)
+#             audio.play(waves[i])
+# 
+#         # update last state this is GPT code still tryna figger it out 
+#         last_states[i] = b.value
+# 
+#     # It makes the program sleep 
+#     # it also ensures that the program is not too cumbersome 
+#     time.sleep(0.05)
+#     # the current piece of code works because I can  hear the sound however it doesn't play the sound when a button is pressed so
+#     # it really does not meet the intended standards yet
+
+## the piece of code below,I haven't tested but I have a feeling that it might work because none of my buttons played a sound
+# which just means that the buttons are faulty so I will have to unsolder all six buttons and reinstall new ones
+# And if this code works (its GPT), I will not do any major alterations, I will just leave it as is, leave chatgpt as a link on
+# my google doc because I do not have enough time to dissect each line of code and restart it from 
+# scratch; I will need
+# an entire week. However what I will have time for is time to read through each and leave comments #explaining each line of code
+# fingers crossed, hopefully this code works. P.S I'm working late. Oh the joys of coding 
+import time
+import board
+import digitalio
+import audiocore
+import audiopwmio
+
+# Delay startup so you can interrupt before code runs
+time.sleep(3)
+print("Running")
+
+##################### KEEP ABOVE AS SAFETY ################################
+
+# Buttons (active-low)
+buttons = []
+pins = [board.GP10, board.GP13, board.GP15, board.GP18, board.GP21, board.GP16]
+
+for p in pins:
+    b = digitalio.DigitalInOut(p)
+    b.direction = digitalio.Direction.INPUT
+    b.pull = digitalio.Pull.UP
+    buttons.append(b)
+
+# IMPORTANT FIX: this is also GPT 
+# Initialize last_states from real button values
+last_states = [b.value for b in buttons]
+
+# Audio (PWM output)
+audio = audiopwmio.PWMAudioOut(board.GP7)
+
+# Load WAV files
+files = [
+     open("animewow_pico.wav", "rb"),
+     open("fahhh_pico.wav", "rb"),
+     open("goatscreaming_pico.wav", "rb"),
+     open("rubberduck_pico.wav", "rb"),
+     open("tacobell_pico.wav", "rb"),
+     open("yeetsfx_pico.wav", "rb")
+]
+
+waves = [audiocore.WaveFile(f) for f in files]
+
+# MAIN LOOP
+while True:
+    for i, b in enumerate(buttons):
+        # Detect REAL button press (HIGH → LOW)
+        if last_states[i] and not b.value:
+            print("Button", i, "pressed")
+
+            if audio.playing:
+                audio.stop()
+
+            files[i].seek(0)
+            audio.play(waves[i])
+
+        # Update stored state
+        last_states[i] = b.value
+
+    time.sleep(0.01)
+# I was not able to run this code because I realized that my pico was actually corrupted and so now I will 
+  #be using another pico and then I will implement the code. 
+#So I will be reinputting my original code (not #GPT and I will put it there.  
+
+
+ #Samuel Williams 
+# Pico Wave Code 
+
+
+    # THIS IS THE CODE THAT ALLOWS YOU TO IMPORT WAV FILES AND PLAY THEM ON YOUR DIGITAL SYNTH.
+    #IT ALSO HELPS WITH LOOPING SOUNDS
+import time
+
+# Delay startup so you can interrupt before code runs
+time.sleep(3)
+print("Running")
+
+
+#####################KEEP ABOVE AS SAFETY ################################
+import time
+import board
+import digitalio
+import audiocore
+import audiopwmio
+
+# Buttons
+buttons = []
+pins = [board.GP10, board.GP13, board.GP15, board.GP18,board.GP21, board.GP16]
+for p in pins:
+    b = digitalio.DigitalInOut(p)
+    b.direction = digitalio.Direction.INPUT
+    b.pull = digitalio.Pull.UP
+    buttons.append(b)
+
+# Audio
+audio = audiopwmio.PWMAudioOut(board.GP7)
+# speaker = board.GP7 
+
+# 
+# Load WAVs
+#This  is where you can drop wav files in  and if the wav file is not too cumbersome,
+# It should work . I actually changed the sound files and replaced them with the sound effects  and #moved it to the circuitpy
+#directory 
+#the sound would actually play these files.
+files = [
+    open("yeetsfx_pico.wav", "rb"),
+    open("rubberduck_pico.wav", "rb"),
+    open("FAHHH_pico.wav", "rb"),
+    open("tacobell_pico.wav", "rb"),
+    open("animewow_pico.wav", "rb"),
+    open("goatscreaming_pico.wav", "rb")
+]
+
+#This ensures that the WAV file plays sound
+waves = [audiocore.WaveFile(f) for f in files]
+
+# MAIN LOOP
+#Like what the above comment says it’s the main loop
+while True:
+    for i, b in enumerate(buttons):
+        # If you want it to loop without touching the buttons  just comment the line of code below. I have it commented 
+        #so If i actually run the code it should loop
+        #If I do not have it commented, feel free to just ignore the previous comment above. 
+       if not b.value:               # pressed (active low)
+            print("Pad", i, "hit")
+
+            # force immediate restart
+            # I have no idea how it works  but I think it helps to restart each
+            #audio over and over
+            if audio.playing:
+                audio.stop()
+
+            files[i].seek(0)
+            audio.play(waves[i])
+            time.sleep(0.05)
+
+    #It makes the program sleep 
+    #it also ensures that the program is not too cumbersome 
+    time.sleep(0.01)
+
+# sadly it was not my last improvement and there were some factory errors such as a button that could not be unsoldered 
+#and a button that did not work because of  a stuck wire and so basically here is the final and Improved code. There is NO GPT IN THIS CODE. 
+
+ #Samuel Williams 
+# Pico Wave Code 
+
+
+    # THIS IS THE CODE THAT ALLOWS YOU TO IMPORT WAV FILES AND PLAY THEM ON YOUR DIGITAL SYNTH.
+    #IT ALSO HELPS WITH LOOPING SOUNDS
+import time
+
+# Delay startup so you can interrupt before code runs
+time.sleep(3)
+print("Running")
+
+
+#####################KEEP ABOVE AS SAFETY ################################
+import time
+import board
+import digitalio
+import audiocore
+import audiopwmio
+
+# Buttons to work. Here GPIOS Are inputted 
+buttons = []
+pins = [board.GP8, board.GP9,board.GP28, board.GP21]
+for p in pins:
+    b = digitalio.DigitalInOut(p)
+    b.direction = digitalio.Direction.INPUT
+    b.pull = digitalio.Pull.UP
+    buttons.append(b)
+
+# Audio. The speaker needs to be recognized. 
+audio = audiopwmio.PWMAudioOut(board.GP7)
+# speaker = board.GP7 
+
+# 
+# Load WAVs
+#This  is where you can drop wav files in  and if the wav file is not too cumbersome,
+# It should work . I actually changed the sound files and replaced them with the sound effects  and #moved it to the circuit.py
+#directory 
+#the sound would actually play these files.
+files = [
+    open("rubberduck_pico.wav", "rb"),
+    open("fahhh_pico.wav", "rb"),
+    open("tacobell_pico.wav", "rb"),
+    open("animewow_pico.wav", "rb"),
+]
+
+#This ensures that the WAV file plays sound
+waves = [audiocore.WaveFile(f) for f in files]
+
+# MAIN LOOP
+#Like what the above comment says it’s the main loop
+while True:
+    for i, b in enumerate(buttons):
+        # If you want it to loop without touching the buttons  just comment the line of code below. I have it commented so If i actually run the code it should loop
+        #If I do not have it commented, feel free to just ignore the previous comment above. 
+        if not b.value:               # pressed (active low)
+            print("Pad", i, "hit")
+
+            # force immediate restart
+            # I have no idea how it works  but I think it helps to restart each
+            #audio over and over
+            if audio.playing:
+                audio.stop()
+
+            files[i].seek(0)
+            audio.play(waves[i])
+            time.sleep(0.05)
+
+    #It makes the program sleep 
+    #it also ensures that the program is not too cumbersome 
+    time.sleep(0.01)
